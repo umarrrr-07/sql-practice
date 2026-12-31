@@ -42,6 +42,17 @@ select * from family;
 
 #wasq to fetch parent name and parent age corresponding to their 
 #child name and child age?
+#inner (imp)
 select p.name , p.age, c.name, c.age from family p
 inner join
+family c on p.member_id = c.parent_id;
+
+#left join
+select p.name , p.age, c.name, c.age from family p
+left join
+family c on p.member_id = c.parent_id;
+
+#right join
+select p.name , p.age, c.name, c.age from family p
+right join
 family c on p.member_id = c.parent_id;
