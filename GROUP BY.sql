@@ -45,8 +45,38 @@ group by country;
 select productline,count(productcode)as productcount from products
 group by productline;
 
-#wasq to fetch totalordervalue of each productline?
+#wasq to fetch total ordervalue of each productline?
+select productLine,sum(quantityordered*priceeach) as total_order_value from products
+inner join
+orderdetails using (productcode)
+group by productLine;
 
 #wasq to fetch customer and their ordercount? (use inner join)
+select customername,count(ordernumber) from customers
+inner join
+orders using (customernumber)
+group by customerNumber;
 
 #wasq to fetch employeename and their customercount? (use inner join)
+select concat(firstname," ",lastname) as employeename , count(customernumber) from customers c
+inner join
+employees e on c.salesRepEmployeeNumber=e.employeeNumber
+group by concat(firstname," ",lastname);
+
+
+
+#multiple aggregated with single non aggregated column
+
+#wasq to fetch total quantity ordered and total ordervalue of each product line?
+select productline,sum(quantityordered*priceeach) as tov , sum(quantityordered) as tqo
+from products inner join orderdetails using (productcode)
+group by (productline);
+
+#wasq to fetch ordercount and total ordervalue of each customer?
+select customername,count(distinct ordernumber) as ordercount,
+sum(quantityordered*priceeach) as tov from customers inner join
+orders using (customernumber) inner join orderdetails using (ordernumber)
+group by customername;
+
+
+#
