@@ -79,4 +79,25 @@ orders using (customernumber) inner join orderdetails using (ordernumber)
 group by customername;
 
 
-#
+#wasq to fetch total order value of each productline of each orderyear?
+select productline , year(orderdate) as orderyear,sum(quantityordered*priceeach) as tov
+from products inner join orderdetails using (productcode)
+inner join orders using (ordernumber)
+group by productLine , orderyear;
+
+#wasq to fetch totalquantityordered,totalordervalue of each customer of each
+#orderyear?
+
+select customername,sum(quantityordered) as toq , sum(quantityordered*priceeach) as tov,
+year(orderdate) as order_year from customers inner join orders using (customernumber)
+inner join orderdetails using (ordernumber)
+group by customerName,order_year;
+
+#wasq to fetch avg amount paid by customers in each payment year?
+select avg(amount) as avg_amount , customername, year(paymentdate) as payment_year
+from payments inner join customers using (customernumber)
+group by customerName,payment_year;
+
+#wasq to fetch customercount , total ordervalue of each employeename?
+#(only fetch the employee who have managed any customer)
+select concat(firstname," ",lastname) as empfullname
